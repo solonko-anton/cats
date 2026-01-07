@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    container_name: backend-app-cat
+    ports:
+      - 8090:8000
+    depends_on:
+      - db
+    volumes:
+      - backend-app-cat-data:/etc/volumes/backend-app-v1-data
+  db:
+    image: postgres:17
+    container_name: backend-db-cat
+    ports:
+      - 5632:5432
+    volumes:
+      - backend-db-cat-data:/var/lib/postgresql/backend-db-v1-data
+    env_file:
+      - .env
+    restart: always
+
+volumes:
+  backend-app-cat-data:
+    external: true
+  backend-db-cat-data:
+    external: true
